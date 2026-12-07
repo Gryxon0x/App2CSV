@@ -35,7 +35,8 @@ const DEVICE_NAMES: Record<number, string> = {
   2: 'BMA400_ANKLE_L',
   3: 'BMA400_ANKLE_R',
   4: 'BMA400_THIGH_L',
-  5: 'BMA400_CHEST'
+  5: 'BMA400_CHEST',
+  6: 'BMA400_ARM_L',
 };
 
 const MAX_LOG_LINES = 20;
@@ -54,7 +55,7 @@ type DeviceDataset = {
   lines: string[];
 };
 
-const TARGET_DEVICE_IDS = [1, 2, 3, 4, 5] as const;
+const TARGET_DEVICE_IDS = [1, 2, 3, 4, 5, 6] as const;
 
 const SYNC_ATTEMPTS_PER_DEVICE = 20;
 const SYNC_TIMEOUT_MS = 1000;
@@ -109,6 +110,10 @@ function getDeviceIdFromName(name?: string | null): number | null {
 
   if (name === 'BMA400_CHEST') {
     return 5;
+  }
+
+  if (name === 'BMA400_ARM_L') {
+    return 6;
   }
 
   return null;
