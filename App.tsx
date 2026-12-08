@@ -707,7 +707,6 @@ export default function App() {
       'row_type,session_id,device_id,device_name,sample_id,t_ms,device_uptime_ms,phone_time_est_ms,step_id,ax_raw,ay_raw,az_raw,ax_mg,ay_mg,az_mg';
   
     const dataLines = [
-      header,
       ...TARGET_DEVICE_IDS.flatMap(id => datasetsRef.current[id]?.lines ?? []),
       ...stepLinesRef.current,
     ];
